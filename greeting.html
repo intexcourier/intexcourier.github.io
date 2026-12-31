@@ -54,8 +54,15 @@
     font-size: clamp(26px, 7vw, 38px); font-weight: 700; color: #4ade80; line-height: 1.18; text-shadow: 0 0 20px rgba(74,222,128,.4);
     text-transform: capitalize; word-break: break-word; }
   h1 { margin-top: 12px; font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(34px, 9vw, 52px); font-weight: 800; line-height: 1.14; letter-spacing: .4px; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
-  h1 .year { color: #ffd54d; text-shadow: 0 0 24px rgba(255,213,77,.45); }
+    font-size: clamp(34px, 9vw, 52px); font-weight: 800; line-height: 1.14; letter-spacing: .4px;
+    background: linear-gradient(100deg, #ffffff 20%, #ffe9a8 38%, #ffd54d 50%, #a7f3c9 62%, #ffffff 80%);
+    background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: hnyShine 3.2s linear infinite, hnyGlow 2.2s ease-in-out infinite; }
+  h1 .year { color: transparent; }
+  @keyframes hnyShine { to { background-position: 220% center; } }
+  @keyframes hnyGlow {
+    0%,100% { filter: drop-shadow(0 0 6px rgba(255,213,77,.35)) drop-shadow(0 2px 18px rgba(0,0,0,.35)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 22px rgba(255,213,77,.85)) drop-shadow(0 0 44px rgba(74,222,128,.45)); transform: scale(1.025); } }
   .malayalam { margin-top: 12px; font-size: clamp(16px, 4.6vw, 20px); font-weight: 600; color: #a7f3c9; line-height: 1.55; }
   .body { margin: 13px auto 0; max-width: 48ch; font-size: clamp(14.5px, 4vw, 16px); line-height: 1.68; color: #e8edfb; }
   .wishes { margin-top: 18px; font-family: "Poppins", sans-serif; letter-spacing: 2.2px;
@@ -66,7 +73,7 @@
   .contact a { color: #ffffff; text-decoration: none; white-space: nowrap; }
   .site { margin-top: 3px; font-size: 14px; color: #c3cde6; }
   .site a { color: #ffd54d; font-weight: 700; text-decoration: none; }
-  #replayBtn { margin-top: 17px; padding: 11px 22px; font: 600 14px "Poppins", sans-serif;
+  #nextBtn, #replayBtn { margin-top: 17px; padding: 11px 22px; font: 600 14px "Poppins", sans-serif;
     border: none; border-radius: 999px; cursor: pointer; color: #fff;
     background: linear-gradient(90deg, #0a5c36, #0d7a47); box-shadow: 0 10px 24px rgba(10,92,54,.28); }
   @media (max-height: 700px) {
@@ -75,7 +82,7 @@
     h1 { font-size: clamp(30px, 8vw, 42px); margin-top: 8px; }
     .body { line-height: 1.55; margin-top: 10px; }
     .wishes { margin-top: 13px; } .contact { margin-top: 11px; padding-top: 11px; }
-    #replayBtn { margin-top: 13px; padding: 10px 20px; }
+    #nextBtn, #nextBtn, #replayBtn { margin-top: 13px; padding: 10px 20px; }
   }
 </style>
 </head>
@@ -94,13 +101,7 @@
     <h1>HAPPY NEW YEAR<br><span class="year">2027!</span></h1>
     <div class="malayalam">പുതുവർഷത്തിലും സ്നേഹം വീട്ടിലെത്തട്ടെ ❤️📦</div>
    </div>
-   <div class="glass-card second">
-    <p class="body">May this New Year bring you happiness, prosperity, success and endless opportunities.</p>
-    <p class="body">Thank you for trusting INTEX COURIER &amp; CARGO. We look forward to delivering more happiness and connecting more destinations in 2027.</p>
-    <p class="wishes">WITH BEST WISHES,<br><span class="brand">INTEX COURIER &amp; CARGO</span></p>
-    <p class="contact"><a href="tel:+918590054020">+91 85900 54020</a> • <a href="tel:+917907025733">+91 79070 25733</a></p>
-    <p class="site"><a href="https://www.intexcourier.in">www.intexcourier.in</a> • @intex.courier</p>
-    <button id="replayBtn" type="button">↻ Watch Again</button>
+    <button id="nextBtn" type="button">Next →</button>
    </div>
   </section>
 </main>
@@ -120,7 +121,12 @@
     document.getElementById("dearLine").textContent = "Wishing you a";
     document.getElementById("wishName").textContent = "Wonderful 2027";
   }
-  document.getElementById("replayBtn").addEventListener("click", function () {
+  var nextBtn = document.getElementById("nextBtn");
+  if (nextBtn) nextBtn.addEventListener("click", function () {
+    window.location.href = "/details.html" + (wishName ? "?name=" + encodeURIComponent(wishName) : "");
+  });
+  var replayBtn = document.getElementById("replayBtn");
+  if (replayBtn) replayBtn.addEventListener("click", function () {
     window.location.href = "/" + (wishName ? encodeURIComponent(wishName.replace(/\s+/g, "-")) : "");
   });
 
