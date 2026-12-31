@@ -234,23 +234,28 @@
     tone(chord[0]/2, t, 4.0, 0.05, "sine");
   }
 
-  /* New Year song: "Auld Lang Syne" melody (public domain), synthesised live */
+  /* New Year music: upbeat orchestral celebration (brass, strings, bells, percussion) */
   var SONG = [
-    [392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
-    [659.25,2],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
-    [440,2],[392,1],[392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],
-    [523.25,1],[587.33,1],[659.25,1],[587.33,1],[523.25,2],[523.25,2]
+    [523.25,1],[659.25,1],[783.99,1],[1046.5,2],[987.77,1],[880,1],[783.99,2],
+    [659.25,1],[783.99,1],[880,1],[987.77,2],[880,1],[783.99,1],[659.25,2],
+    [587.33,1],[659.25,1],[783.99,1],[880,2],[783.99,1],[659.25,1],[587.33,2],
+    [523.25,1],[659.25,1],[783.99,1],[1046.5,3],[783.99,1],[1046.5,3]
   ];
   var songTimer = null;
   function playSong() {
     if (!AC || !musicOn) return;
-    var beat = 0.52, t = AC.currentTime + 0.08, total = 0;
+    var beat = 0.44, t = AC.currentTime + 0.08, total = 0;
     SONG.forEach(function (n) {
-      tone(n[0], t + total * beat, n[1] * beat * 1.15, 0.085, "triangle");
-      tone(n[0] * 2, t + total * beat, n[1] * beat, 0.022, "sine");
+      var at = t + total * beat;
+      tone(n[0], at, n[1] * beat * 1.2, 0.075, "sawtooth");
+      tone(n[0] / 2, at, n[1] * beat * 1.2, 0.05, "triangle");
+      tone(n[0] * 2, at, n[1] * beat, 0.02, "sine");
       total += n[1];
     });
-    songTimer = setTimeout(playSong, total * beat * 1000 + 900);
+    for (var b = 0; b < total; b++) {
+      (function (bb) { setTimeout(function () { if (musicOn) noiseBurst(0.07, b % 2 ? 5200 : 2400, 0.018); }, bb * beat * 1000); })(b);
+    }
+    songTimer = setTimeout(playSong, total * beat * 1000 + 800);
   }
   function startMusic() {
     if (!ensureAudio()) return;
