@@ -33,7 +33,12 @@
   main { position: relative; z-index: 10; min-height: calc(100dvh - 58px);
     display: flex; align-items: center; justify-content: center;
     padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); }
-  #greeting { width: min(600px, 100%); text-align: center; display: flex; flex-direction: column; gap: 14px; }
+  #greeting { width: min(600px, 100%); text-align: center; display: grid; }
+  #greeting > .glass-card { grid-area: 1 / 1; align-self: center; will-change: opacity, transform;
+    transition: opacity .65s ease, transform .65s ease; }
+  #greeting > .glass-card.second { opacity: 0; visibility: hidden; transform: translateY(26px) scale(.985); pointer-events: none; }
+  #greeting.show-second > .glass-card.first { opacity: 0; visibility: hidden; transform: translateY(-26px) scale(.985); pointer-events: none; }
+  #greeting.show-second > .glass-card.second { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   .glass-card { text-align: center;
     background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.06) 45%, rgba(217,165,33,.10));
     -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
@@ -115,6 +120,14 @@
     <div class="progress"><span></span></div>
     <button id="nextBtn" type="button">Next →</button>
    </div>
+   <div class="glass-card second">
+    <p class="body">May this New Year bring you happiness, prosperity, success and endless opportunities.</p>
+    <p class="body">Thank you for trusting INTEX COURIER &amp; CARGO. We look forward to delivering more happiness and connecting more destinations in 2027.</p>
+    <p class="wishes">WITH BEST WISHES,<br><span class="brand">INTEX COURIER &amp; CARGO</span></p>
+    <p class="contact"><a href="tel:+918590054020">+91 85900 54020</a> • <a href="tel:+917907025733">+91 79070 25733</a></p>
+    <p class="site"><a href="https://www.intexcourier.in">www.intexcourier.in</a> • @intex.courier</p>
+    <button id="replayBtn" type="button">↻ Watch Again</button>
+   </div>
   </section>
 </main>
 <script>
@@ -136,14 +149,16 @@
     document.getElementById("dearLine").textContent = "Wishing you a";
     document.getElementById("wishName").textContent = "Wonderful 2027";
   }
+  playSong();
+  document.addEventListener("pointerdown", function unlockSong() {
+    if (musicOn) playSong();
+    document.removeEventListener("pointerdown", unlockSong);
+  });
   var nextBtn = document.getElementById("nextBtn");
   var leaving = false;
   function goNext() {
     if (leaving) return; leaving = true;
-    document.body.classList.add("leaving");
-    setTimeout(function () {
-      window.location.href = "/details.html" + (wishName ? "?name=" + encodeURIComponent(wishName) : "");
-    }, 460);
+    document.getElementById("greeting").classList.add("show-second");
   }
   if (nextBtn) nextBtn.addEventListener("click", goNext);
   setTimeout(goNext, 3000);
