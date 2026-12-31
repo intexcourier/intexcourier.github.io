@@ -221,6 +221,15 @@
     musicOn = false; musicBtn.textContent = "🔇 Music OFF";
 stopSong();
   }
+
+  /* Autoplay attempt on page open + unlock on any first interaction */
+  function tryAutoplay() { if (musicOn) playSong(); }
+  tryAutoplay();
+  window.addEventListener("pageshow", tryAutoplay);
+  window.addEventListener("focus", tryAutoplay);
+  ["pointerdown","touchstart","click","keydown","scroll"].forEach(function (ev) {
+    document.addEventListener(ev, tryAutoplay, { passive: true });
+  });
   musicBtn.addEventListener("click", function () { if (musicOn && AC) stopMusic(); else startMusic(); });
   function popSound() {
     if (!AC || !musicOn) return;
