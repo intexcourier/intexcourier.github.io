@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 | IntEx Courier &amp; Cargo</title>
+<meta name="description" content="A personal New Year 2027 wish from IntEx Courier & Cargo.">
+<meta property="og:title" content="Happy New Year 2027 | IntEx Courier & Cargo">
+<meta property="og:description" content="പുതുവർഷത്തിലും സ്നേഹം വീട്ടിലെത്തട്ടെ — wherever you are, IntEx brings your love home.">
+<meta property="og:image" content="/poster.jpg">
+<link rel="icon" href="/logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: linear-gradient(160deg, #063d24 0%, #0a5c36 55%, #0d7a47 100%);
+    min-height: 100vh;
+    color: #123;
+    overflow-x: hidden;
+  }
+  #fireworks { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .wrap {
+    position: relative; z-index: 2;
+    max-width: 560px; margin: 0 auto; padding: 22px 16px 40px;
+    text-align: center;
+  }
+  .card {
+    background: #fffdf6;
+    border-radius: 26px;
+    padding: 26px 22px 30px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    border: 3px solid #d9a521;
+  }
+  .logo { width: 190px; max-width: 62%; height: auto; }
+  .year {
+    margin-top: 10px;
+    font-size: clamp(30px, 8vw, 46px);
+    font-weight: 900; letter-spacing: .5px;
+    background: linear-gradient(90deg, #0a5c36, #d9a521, #0a5c36);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    line-height: 1.12;
+  }
+  .dear { margin-top: 14px; font-size: 17px; color: #555; }
+  .name {
+    font-size: clamp(34px, 10vw, 54px);
+    font-weight: 900; color: #0a5c36; line-height: 1.15;
+    word-break: break-word; text-transform: capitalize;
+  }
+  .malayalam {
+    margin-top: 14px; font-size: clamp(20px, 5.6vw, 27px);
+    font-weight: 800; color: #b8860b; line-height: 1.45;
+  }
+  .wish { margin-top: 12px; font-size: 16.5px; line-height: 1.65; color: #333; }
+  .poster {
+    margin-top: 20px; width: 100%; border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.22);
+  }
+  .from { margin-top: 18px; font-size: 15px; color: #555; }
+  .from b { color: #0a5c36; }
+  .contact { margin-top: 8px; font-size: 15px; font-weight: 700; color: #0a5c36; }
+  .contact a { color: #0a5c36; text-decoration: none; }
+  .site { margin-top: 4px; font-size: 14px; }
+  .site a { color: #b8860b; font-weight: 700; text-decoration: none; }
+  .maker {
+    margin-top: 22px; background: rgba(255,255,255,.96);
+    border-radius: 22px; padding: 20px 18px 22px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.28);
+  }
+  .maker h2 { font-size: 19px; color: #0a5c36; }
+  .maker p { margin-top: 6px; font-size: 14px; color: #555; line-height: 1.5; }
+  .row { display: flex; gap: 8px; margin-top: 14px; }
+  input {
+    flex: 1; min-width: 0; padding: 13px 14px; font-size: 16px;
+    border: 2px solid #0a5c36; border-radius: 12px; outline: none;
+  }
+  button {
+    padding: 13px 18px; font-size: 15px; font-weight: 800;
+    border: none; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(90deg, #0a5c36, #0d7a47); color: #fff;
+    white-space: nowrap;
+  }
+  button:active { transform: scale(.98); }
+  .share {
+    display: none; margin-top: 14px; width: 100%;
+    background: #25d366; color: #fff; text-decoration: none;
+    padding: 14px; border-radius: 12px; font-weight: 800; font-size: 16px;
+  }
+  .linkout {
+    display: none; margin-top: 12px; font-size: 14px; word-break: break-all;
+    color: #0a5c36; font-weight: 700;
+  }
+  .hint { margin-top: 10px; font-size: 12.5px; color: #888; }
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="wrap">
+  <div class="card">
+    <img class="logo" src="/logo.png" alt="IntEx Courier & Cargo">
+    <div class="year">🎉 Happy New Year<br>2027 🎉</div>
+    <div class="dear" id="dearLine">Dear</div>
+    <div class="name" id="wishName">Friend</div>
+    <div class="malayalam">പുതുവർഷത്തിലും<br>സ്നേഹം വീട്ടിലെത്തട്ടെ ❤️📦</div>
+    <p class="wish">
+      Wishing you and your family a year filled with health, happiness,
+      success and beautiful journeys. Wherever you are in the world,
+      IntEx brings your love home. ✈️🌍
+    </p>
+    <img class="poster" src="/poster.jpg" alt="IntEx Courier & Cargo New Year 2027 poster">
+    <p class="from">With love from<br><b>IntEx Courier &amp; Cargo</b><br><i>Trust Is Built With Consistency</i></p>
+    <p class="contact">
+      <a href="tel:+918590054020">+91 85900 54020</a> •
+      <a href="tel:+917907025733">+91 79070 25733</a>
+    </p>
+    <p class="site"><a href="https://www.intexcourier.in">www.intexcourier.in</a> • @intex.courier</p>
+  </div>
+
+  <div class="maker">
+    <h2>🎁 Create a wish for someone</h2>
+    <p>Type a name and get a personal New Year wish link to share.</p>
+    <div class="row">
+      <input id="nameInput" type="text" placeholder="Enter name, e.g. Alwiii" maxlength="40" autocomplete="off">
+      <button id="makeBtn" type="button">Create ✨</button>
+    </div>
+    <div class="linkout" id="linkOut"></div>
+    <a class="share" id="shareBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp 💬</a>
+    <p class="hint">Your link will look like: intexcourier.github.io/Name</p>
+  </div>
+</div>
+
+<script>
+  function cleanName(raw) {
+    if (!raw) return "";
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    raw = raw.replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim();
+    raw = raw.replace(/[<>"'&]/g, "");
+    return raw.slice(0, 40);
+  }
+  function nameFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("name");
+    if (q) return cleanName(q);
+    var parts = window.location.pathname.split("/").filter(function (p) { return p.length > 0; });
+    // On GitHub Pages user site the path is /Name ; ignore file names.
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      if (/\.html?$/i.test(p)) continue;
+      if (/^(index|404)$/i.test(p)) continue;
+      return cleanName(p);
+    }
+    return "";
+  }
+  var name = nameFromUrl();
+  if (name) {
+    document.getElementById("wishName").textContent = name;
+    document.title = "Happy New Year 2027, " + name + " | IntEx Courier & Cargo";
+  } else {
+    document.getElementById("dearLine").textContent = "Wishing you a";
+    document.getElementById("wishName").textContent = "Wonderful 2027";
+  }
+
+  function makeLink() {
+    var input = document.getElementById("nameInput");
+    var n = cleanName(input.value);
+    if (!n) { input.focus(); return; }
+    var slug = encodeURIComponent(n.replace(/\s+/g, "-"));
+    var url = window.location.origin + "/" + slug;
+    var out = document.getElementById("linkOut");
+    out.style.display = "block";
+    out.textContent = url;
+    var share = document.getElementById("shareBtn");
+    var msg = "🎉 Happy New Year 2027, " + n + "! IntEx Courier & Cargo has a special wish for you: " + url;
+    share.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    share.style.display = "block";
+  }
+  document.getElementById("makeBtn").addEventListener("click", makeLink);
+  document.getElementById("nameInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") makeLink();
+  });
+
+  // Simple fireworks + confetti
+  var canvas = document.getElementById("fireworks");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  var colors = ["#ffd54d", "#ffffff", "#7be495", "#ffb74d", "#a5d6a7"];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize); resize();
+  function burst() {
+    var x = Math.random() * canvas.width;
+    var y = Math.random() * canvas.height * 0.45;
+    for (var i = 0; i < 42; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var s = Math.random() * 3.4 + 0.6;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: 55 + Math.random() * 35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * 2.4 + 1.2
+      });
+    }
+  }
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(function (p) { return p.life > 0; });
+    particles.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.life--;
+      ctx.globalAlpha = Math.max(p.life / 80, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  burst(); burst();
+  setInterval(burst, 1600);
+  tick();
+</script>
+</body>
+</html>
