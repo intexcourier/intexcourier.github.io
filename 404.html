@@ -33,9 +33,14 @@
   #skipBtn { position:absolute; top:calc(14px + env(safe-area-inset-top)); left:14px;
     border:1px solid rgba(255,255,255,.35); color:#fff; background:rgba(255,255,255,.08);
     padding:9px 16px; border-radius:999px; font:600 13px "Poppins",sans-serif; cursor:pointer; }
-  #bombWrap { position:relative; width:min(300px,70vw); aspect-ratio:5/6; cursor:pointer; }
+  #bombWrap { position:relative; width:min(300px,70vw); aspect-ratio:5/6; cursor:pointer;
+    animation:bombFloat 3.2s ease-in-out infinite; }
+  #bombScreen.holding #bombWrap { animation:none; }
+  @keyframes bombFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-12px) rotate(1deg)} }
   #bombImg { width:100%; height:100%; object-fit:contain; mix-blend-mode:screen; pointer-events:none;
-    filter:drop-shadow(0 24px 50px rgba(0,0,0,.8)); }
+    filter:drop-shadow(0 24px 50px rgba(0,0,0,.8));
+    -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 78%);
+    mask-image:radial-gradient(ellipse 72% 72% at 50% 50%, #000 58%, transparent 78%); }
   #bombGlow { position:absolute; inset:16% 6% 2%; border-radius:50%; pointer-events:none;
     background:radial-gradient(circle, rgba(255,170,40,0), transparent 65%); }
   #holdRing { position:absolute; inset:-12px; border-radius:50%; pointer-events:none; opacity:0;
@@ -175,9 +180,11 @@
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = [];
-    for (var i = 0; i < 130; i++) stars.push({
+    for (var i = 0; i < 170; i++) stars.push({
       x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.3, p: Math.random() * Math.PI * 2
+      r: Math.random() * 1.9 + 0.4, p: Math.random() * Math.PI * 2,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      tw: 0.015 + Math.random() * 0.05
     });
   }
   resize(); window.addEventListener("resize", resize);
@@ -199,7 +206,11 @@
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(frame * 0.02 + s.p));
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < -4) s.x = W + 4; if (s.x > W + 4) s.x = -4;
+      if (s.y < -4) s.y = H + 4; if (s.y > H + 4) s.y = -4;
+      var tw = Math.sin(frame * s.tw + s.p);
+      ctx.globalAlpha = tw > 0 ? 0.15 + 0.85 * tw : 0.04;
       ctx.fillStyle = "#fff";
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
     }
@@ -308,10 +319,10 @@
   function holdFrame(ts) {
     var p = Math.min(1, (ts - holdStart) / HOLD_MS);
     ring.style.setProperty("--p", p);
-    var amp = 1 + p * 9;
+    var amp = 2 + p * 16;
     wrap.style.transform = "translate(" + ((Math.random() - .5) * amp) + "px," +
       ((Math.random() - .5) * amp) + "px) rotate(" + ((Math.random() - .5) * p * 3) +
-      "deg) scale(" + (1 + p * 0.05) + ")";
+      "deg) scale(" + (1 + p * 0.08) + ")";
     glow.style.background = "radial-gradient(circle, rgba(255,170,40," + (p * 0.55) + "), transparent 65%)";
     if (p >= 1) { finish(true); return; }
     raf = requestAnimationFrame(holdFrame);
