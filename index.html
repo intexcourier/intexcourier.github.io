@@ -274,28 +274,34 @@
     tone(chord[0]/2, t, 4.0, 0.05, "sine");
   }
 
-  /* New Year music: upbeat orchestral celebration (brass, strings, bells, percussion) */
+  /* New Year song: rich piano + strings + bells arrangement */
   var SONG = [
-    [523.25,1],[659.25,1],[783.99,1],[1046.5,2],[987.77,1],[880,1],[783.99,2],
-    [659.25,1],[783.99,1],[880,1],[987.77,2],[880,1],[783.99,1],[659.25,2],
-    [587.33,1],[659.25,1],[783.99,1],[880,2],[783.99,1],[659.25,1],[587.33,2],
-    [523.25,1],[659.25,1],[783.99,1],[1046.5,3],[783.99,1],[1046.5,3]
+    [392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
+    [659.25,2],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
+    [440,2],[392,1],[392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],
+    [523.25,1],[587.33,1],[659.25,1],[587.33,1],[523.25,2],[523.25,2],
+    [659.25,1],[783.99,1],[783.99,1],[880,1],[783.99,1],[659.25,1],[587.33,1],[659.25,1],
+    [783.99,2],[659.25,1],[587.33,1],[523.25,1],[587.33,1],[659.25,2],[523.25,3]
   ];
+  var BASS = [130.81, 174.61, 196, 130.81, 174.61, 196, 130.81, 196];
   var songTimer = null;
   function playSong() {
     if (!AC || !musicOn) return;
-    var beat = 0.44, t = AC.currentTime + 0.08, total = 0;
+    var beat = 0.5, t = AC.currentTime + 0.08, total = 0;
     SONG.forEach(function (n) {
       var at = t + total * beat;
-      tone(n[0], at, n[1] * beat * 1.2, 0.075, "sawtooth");
-      tone(n[0] / 2, at, n[1] * beat * 1.2, 0.05, "triangle");
-      tone(n[0] * 2, at, n[1] * beat, 0.02, "sine");
+      tone(n[0], at, n[1] * beat * 1.25, 0.09, "triangle");
+      tone(n[0] * 2, at, n[1] * beat, 0.03, "sine");
+      tone(n[0] / 2, at, n[1] * beat * 1.2, 0.045, "sine");
       total += n[1];
     });
-    for (var b = 0; b < total; b++) {
-      (function (bb) { setTimeout(function () { if (musicOn) noiseBurst(0.07, b % 2 ? 5200 : 2400, 0.018); }, bb * beat * 1000); })(b);
+    for (var b = 0; b < total; b += 2) {
+      tone(BASS[(b / 2) % BASS.length], t + b * beat, beat * 1.9, 0.055, "sine");
     }
-    songTimer = setTimeout(playSong, total * beat * 1000 + 800);
+    for (var p = 0; p < total; p++) {
+      (function (pp) { setTimeout(function () { if (musicOn) noiseBurst(0.05, pp % 2 ? 6200 : 3200, 0.012); }, pp * beat * 1000); })(p);
+    }
+    songTimer = setTimeout(playSong, total * beat * 1000 + 1000);
   }
   function startMusic() {
     if (!ensureAudio()) return;
