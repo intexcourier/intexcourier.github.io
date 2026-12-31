@@ -206,14 +206,35 @@
       tone(f*2, t+0.5+i*0.22, 2.6, 0.016, "sine"); });
     tone(chord[0]/2, t, 4.0, 0.05, "sine");
   }
+
+  /* New Year song: "Auld Lang Syne" melody (public domain), synthesised live */
+  var SONG = [
+    [392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
+    [659.25,2],[523.25,1],[523.25,1],[659.25,1],[587.33,1],[523.25,1],[587.33,1],
+    [440,2],[392,1],[392,1],[523.25,1],[523.25,1],[523.25,1],[659.25,1],[587.33,1],
+    [523.25,1],[587.33,1],[659.25,1],[587.33,1],[523.25,2],[523.25,2]
+  ];
+  var songTimer = null;
+  function playSong() {
+    if (!AC || !musicOn) return;
+    var beat = 0.52, t = AC.currentTime + 0.08, total = 0;
+    SONG.forEach(function (n) {
+      tone(n[0], t + total * beat, n[1] * beat * 1.15, 0.085, "triangle");
+      tone(n[0] * 2, t + total * beat, n[1] * beat, 0.022, "sine");
+      total += n[1];
+    });
+    songTimer = setTimeout(playSong, total * beat * 1000 + 900);
+  }
   function startMusic() {
     if (!ensureAudio()) return;
     musicOn = true; musicBtn.textContent = "🔊 Music ON"; musicBtn.classList.remove("pulse");
     if (!musicTimer) { playChord(); musicTimer = setInterval(playChord, 3600); }
+    if (!songTimer) playSong();
   }
   function stopMusic() {
     musicOn = false; musicBtn.textContent = "🔇 Music OFF";
     if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (songTimer) { clearTimeout(songTimer); songTimer = null; }
   }
   musicBtn.addEventListener("click", function () { if (musicOn && AC) stopMusic(); else startMusic(); });
   function popSound() {
