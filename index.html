@@ -33,7 +33,7 @@
   #skipBtn { position:absolute; top:calc(14px + env(safe-area-inset-top)); left:14px;
     border:1px solid rgba(255,255,255,.35); color:#fff; background:rgba(255,255,255,.08);
     padding:9px 16px; border-radius:999px; font:600 13px "Poppins",sans-serif; cursor:pointer; }
-  #bombWrap { position:relative; width:min(300px,70vw); aspect-ratio:5/6; cursor:pointer;
+  #bombWrap { position:relative; width:min(240px,58vw); aspect-ratio:5/6; cursor:pointer;
     animation:bombFloat 3.2s ease-in-out infinite; }
   #bombScreen.holding #bombWrap { animation:none; }
   @keyframes bombFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-12px) rotate(1deg)} }
@@ -41,7 +41,8 @@
     filter:drop-shadow(0 24px 50px rgba(0,0,0,.8)); }
   #bombGlow { position:absolute; inset:16% 6% 2%; border-radius:50%; pointer-events:none;
     background:radial-gradient(circle, rgba(255,170,40,0), transparent 65%); }
-  #holdRing { position:absolute; inset:-12px; border-radius:50%; pointer-events:none; opacity:0;
+  #holdRing { position:absolute; left:50%; top:54%; width:118%; aspect-ratio:1; border-radius:50%;
+    transform:translate(-50%,-50%); pointer-events:none; opacity:.55;
     background:conic-gradient(#ffd54d calc(var(--p,0)*1turn), rgba(255,255,255,.12) 0);
     -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
     mask:radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
@@ -110,6 +111,14 @@
     border-radius:999px; cursor:pointer; color:#fff;
     background:linear-gradient(90deg,#0a5c36,#0d7a47); box-shadow:0 10px 24px rgba(10,92,54,.4); }
   .btn:active { transform:scale(.96); }
+  #cards.show-second .card.second > * { animation:blurIn 1.1s ease both; }
+  #cards.show-second .card.second > *:nth-child(2) { animation-delay:.18s; }
+  #cards.show-second .card.second > *:nth-child(3) { animation-delay:.36s; }
+  #cards.show-second .card.second > *:nth-child(4) { animation-delay:.54s; }
+  #cards.show-second .card.second > *:nth-child(5) { animation-delay:.72s; }
+  #cards.show-second .card.second > *:nth-child(6) { animation-delay:.9s; }
+  @keyframes blurIn { from { opacity:0; filter:blur(14px); transform:translateY(14px); }
+    to { opacity:1; filter:blur(0); transform:none; } }
   @media (prefers-reduced-motion: reduce) {
     .card h1, .progress span { animation-duration:.01s !important; }
   }
@@ -358,12 +367,13 @@
     bombScreen.classList.add("holding");
     holdStart = performance.now();
     noise(1.7, 2600, 0.05, 5200);
-    if (navigator.vibrate) navigator.vibrate(30);
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40, 30, 60, 30, 80, 30, 120]);
     raf = requestAnimationFrame(holdFrame);
   });
   function cancelHold() {
     if (done) return;
     bombScreen.classList.remove("holding");
+    if (navigator.vibrate) navigator.vibrate(0);
     if (raf) cancelAnimationFrame(raf);
     wrap.style.transform = "";
     ring.style.setProperty("--p", 0);
