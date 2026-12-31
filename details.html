@@ -113,11 +113,7 @@
   }
   var wishName = cleanName(new URLSearchParams(window.location.search).get("name"));
   if (wishName) {
-    document.getElementById("wishName").textContent = wishName;
     document.title = "Happy New Year 2027, " + wishName + " | IntEx Courier & Cargo";
-  } else {
-    document.getElementById("dearLine").textContent = "Wishing you a";
-    document.getElementById("wishName").textContent = "Wonderful 2027";
   }
   document.getElementById("replayBtn").addEventListener("click", function () {
     window.location.href = "/" + (wishName ? encodeURIComponent(wishName.replace(/\s+/g, "-")) : "");
