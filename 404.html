@@ -287,7 +287,7 @@
       nameEl.textContent = wishName;
       if (wishName.length > 18) nameEl.style.fontSize = "clamp(20px,5.6vw,30px)";
       else if (wishName.length > 12) nameEl.style.fontSize = "clamp(23px,6.4vw,34px)";
-    } else { dear.textContent = "Wishing you a"; nameEl.textContent = "Wonderful 2027"; }
+    } else { dear.style.display = "none"; nameEl.style.display = "none"; }
     cardsScreen.classList.remove("hidden");
     burst(W * 0.25, H * 0.2, 70, 5.2);
     burst(W * 0.75, H * 0.16, 70, 5.2);
