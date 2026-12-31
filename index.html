@@ -359,10 +359,10 @@
       { transform: "translate(-50%, -52.5%) scale(.97,1.05) rotate(0deg)", opacity: 1, offset: 0.94 },
       { transform: "translate(-50%, -49.2%) scale(1.02,.97) rotate(0deg)", opacity: 1, offset: 0.97 },
       { transform: "translate(-50%, -50%) scale(1) rotate(0deg)", opacity: 1, offset: 1 }
-    ], { duration: 2900, easing: "cubic-bezier(.45,.02,.65,.55)", fill: "forwards" });
+    ], { duration: 1650, easing: "cubic-bezier(.45,.02,.65,.55)", fill: "forwards" });
   }
   function straightFlight(done) {
-    var start = null, DUR = 3200;
+    var start = null, DUR = 1850;
     function frame(ts) {
       if (!start) start = ts;
       var t = Math.min(1, (ts - start) / DUR);
@@ -383,13 +383,13 @@
     plane.animate([
       { transform: plane.style.transform, opacity: 1 },
       { transform: "translate(" + (window.innerWidth * 1.15) + "px," + (r.top - window.innerHeight * 0.16) + "px) rotate(-7deg) scale(1.05)", opacity: 0 }
-    ], { duration: 2100, easing: "cubic-bezier(.4,.05,.6,.95)", fill: "forwards" });
+    ], { duration: 1250, easing: "cubic-bezier(.4,.05,.6,.95)", fill: "forwards" });
   }
   function runScene() {
     noiseBurst(6.4, 320, 0.10, 1150);
     straightFlight(function () {
       dropMainGiftFromPlane();
-      setTimeout(flyAway, 650);
+      setTimeout(flyAway, 380);
       setTimeout(function () {
         giftWrap.classList.add("landed");
         glowRing.classList.add("on");
@@ -397,7 +397,7 @@
         if (AC && musicOn) tone(82, AC.currentTime, 0.55, 0.16, "sine");
         var r = giftWrap.getBoundingClientRect();
         burst(r.left + r.width/2, r.top + r.height*0.78, 60, 3.4);
-      }, 2900);
+      }, 1650);
     });
   }
 
@@ -406,19 +406,31 @@
     opened = true;
     ensureAudio();
     if (musicOn && !musicTimer) startMusic();
-    giftWrap.classList.remove("landed");
-    giftWrap.classList.add("opening");
     arrived.classList.remove("show");
-    flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
     sparkleSound();
     var r = giftWrap.getBoundingClientRect();
-    burst(r.left + r.width/2, r.top + r.height/2, 150, 6.4);
-    burst(r.left + r.width/2, r.top + r.height/2, 80, 3.6);
+    var cx = r.left + r.width/2, cy = r.top + r.height/2;
+    /* Fireworks in the background first */
+    burst(window.innerWidth * 0.22, window.innerHeight * 0.20, 130, 6.2);
+    burst(window.innerWidth * 0.78, window.innerHeight * 0.16, 130, 6.2);
+    setTimeout(function () { burst(window.innerWidth * 0.50, window.innerHeight * 0.12, 160, 7.0); }, 260);
+    setTimeout(function () {
+      burst(window.innerWidth * 0.14, window.innerHeight * 0.42, 100, 5.2);
+      burst(window.innerWidth * 0.86, window.innerHeight * 0.40, 100, 5.2);
+    }, 520);
     confettiRain();
+    /* Then the box opens */
+    setTimeout(function () {
+      giftWrap.classList.remove("landed");
+      giftWrap.classList.add("opening");
+      flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+      burst(cx, cy, 150, 6.4);
+      burst(cx, cy, 80, 3.6);
+    }, 950);
     setTimeout(function () {
       var url = "/greeting.html" + (wishName ? "?name=" + encodeURIComponent(wishName) : "");
       window.location.href = url;
-    }, 1750);
+    }, 950 + 1600);
   });
 
   window.addEventListener("load", function () {
