@@ -354,12 +354,6 @@
         r:Math.random()*2.6+1.1, grav:0.045 });
     }
   }
-  function confettiRain() {
-    for (var i = 0; i < (REDUCED ? 40 : 130); i++) confetti.push({ x:Math.random()*W, y:-20-Math.random()*H*0.35,
-      w:6+Math.random()*7, h:9+Math.random()*9, vy:2.1+Math.random()*2.6, vx:-1.4+Math.random()*2.8,
-      rot:Math.random()*Math.PI, vr:-0.12+Math.random()*0.24,
-      color:GOLD[Math.floor(Math.random()*GOLD.length)], life:320 });
-  }
   var frame = 0;
   (function tick() {
     requestAnimationFrame(tick);
@@ -468,7 +462,6 @@ stopSong();
     document.getElementById("greetingOverlay").classList.add("show");
     burst(window.innerWidth * 0.25, window.innerHeight * 0.2, 90, 5.6);
     burst(window.innerWidth * 0.75, window.innerHeight * 0.16, 90, 5.6);
-    confettiRain();
     setTimeout(function () {
       document.getElementById("greeting").classList.add("show-second");
     }, 3000);
@@ -506,7 +499,6 @@ stopSong();
           popSound();
         }, n * 170); })(i);
       }
-      confettiRain();
       intro.classList.add("hide");
       setTimeout(function () {
         intro.remove();
