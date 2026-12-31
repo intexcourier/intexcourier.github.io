@@ -42,6 +42,11 @@
     box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.45),
       inset 0 0 44px rgba(255,255,255,.06), 0 0 42px rgba(217,165,33,.22);
     animation: greetIn 1.1s ease both; }
+  .progress { width: 120px; height: 4px; margin: 18px auto 0; border-radius: 99px;
+    background: rgba(255,255,255,.22); overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; border-radius: 99px;
+    background: linear-gradient(90deg, #4ade80, #ffd54d); animation: progressFill 3s linear forwards; }
+  @keyframes progressFill { to { width: 100%; } }
   .glass-card.second { padding-top: clamp(18px, 3.6vw, 26px); animation-delay: .22s; }
   .glass-card.second .body:first-child { margin-top: 0; }
   @keyframes greetIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -101,6 +106,7 @@
     <h1>HAPPY NEW YEAR<br><span class="year">2027!</span></h1>
     <div class="malayalam">പുതുവർഷത്തിലും സ്നേഹം വീട്ടിലെത്തട്ടെ ❤️📦</div>
    </div>
+    <div class="progress"><span></span></div>
     <button id="nextBtn" type="button">Next →</button>
    </div>
   </section>
@@ -122,9 +128,11 @@
     document.getElementById("wishName").textContent = "Wonderful 2027";
   }
   var nextBtn = document.getElementById("nextBtn");
-  if (nextBtn) nextBtn.addEventListener("click", function () {
+  function goNext() {
     window.location.href = "/details.html" + (wishName ? "?name=" + encodeURIComponent(wishName) : "");
-  });
+  }
+  if (nextBtn) nextBtn.addEventListener("click", goNext);
+  setTimeout(goNext, 3000);
   var replayBtn = document.getElementById("replayBtn");
   if (replayBtn) replayBtn.addEventListener("click", function () {
     window.location.href = "/" + (wishName ? encodeURIComponent(wishName.replace(/\s+/g, "-")) : "");
